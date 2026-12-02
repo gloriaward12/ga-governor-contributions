@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the weekly Governor Pulse + Chapter HTML email from a JSON spec.
 Usage: build_email.py spec.json out.html
-Email-safe: tables, inline styles, system fonts, 640px max, images referenced as cid:att0 (banner), cid:att1 (pulse), cid:att2 (chapter)."""
+Email-safe: tables, inline styles, system fonts, 640px max, images referenced as cid:att0 (banner.png: Governor Pulse + Chapter marks, Weekly Brief tag), cid:att1 (pulse), cid:att2 (chapter)."""
 import json, sys, html
 
 INK, MUTE, LINE, CANVAS = "#1F2A37", "#6B7280", "#E3E6EE", "#F4F6FA"
@@ -81,7 +81,7 @@ def build(spec):
 <body style="margin:0;padding:0;background:#EEF0F5">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EEF0F5"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;background:#FFFFFF;border-radius:14px;overflow:hidden;border:1px solid {LINE}">
- <tr><td><img src="cid:att0" width="640" alt="Cura Consulting Group — Weekly Brief" style="display:block;width:100%;height:auto"></td></tr>
+ <tr><td><img src="cid:att0" width="640" alt="Governor Pulse · Chapter — Weekly Brief" style="display:block;width:100%;height:auto"></td></tr>
  <tr><td style="padding:22px 28px 0;{FONT}">
   <div style="font-size:13px;color:{MUTE}">{esc(spec["dateline"])}</div>
   <div style="font-size:22px;font-weight:700;color:{INK};margin-top:4px">{esc(spec["headline"])}</div>
@@ -91,7 +91,7 @@ def build(spec):
  {section("att2", "Chapter", ch["asof"], PURPLE, ch_body)}
  <tr><td style="padding:26px 28px 24px;{FONT}">
   <p style="font-size:14px;line-height:21px;color:{INK};margin:0">{esc(spec["signoff"])}</p>
-  <div style="border-top:1px solid {LINE};margin-top:20px;padding-top:12px;font-size:11px;line-height:16px;color:{MUTE}">Governor Pulse figures come from NGP exports as of the dates shown; Chapter figures from the nightly build. Prepared by Cura Consulting Group for the recipients only. No donor contact details are included.</div>
+  <div style="border-top:1px solid {LINE};margin-top:20px;padding-top:12px;font-size:11px;line-height:16px;color:{MUTE}">Governor Pulse figures come from NGP exports as of the dates shown; Chapter figures from the nightly build. For the recipients only; no donor contact details are included.</div>
  </td></tr>
 </table></td></tr></table></body></html>'''
 
