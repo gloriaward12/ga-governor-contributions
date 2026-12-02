@@ -9,8 +9,12 @@ async function expectedToken(secret) {
   return Array.from(new Uint8Array(sig)).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
+// Temporary: finance gate OFF (Dec 2, 2026) so the finance pages open without a passcode. Set FINANCE_OPEN = false to restore the gate.
+const FINANCE_OPEN = true;
+
 export default async function middleware(req) {
   const url = new URL(req.url);
+  if (FINANCE_OPEN && !url.pathname.startsWith('/api/')) return;
   if (url.pathname === '/finance/login' || url.pathname === '/finance/login.html') return;
   const secret = process.env.FINANCE_SECRET || process.env.FINANCE_PASSCODE || TEMP_PASSCODE;
   const cookie = (req.headers.get('cookie') || '').split(/;\s*/).find(c => c.startsWith('gp_fin='));
